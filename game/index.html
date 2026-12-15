@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<meta name="description" content="A spot-the-difference hunt across a night market, a dawn harbor and a moon garden.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="hud">
+    <div id="brand">
+      <h1>🏮 Twin Lanterns</h1>
+      <p id="level-name">Level 1 · Night Market</p>
+    </div>
+    <div id="counter-box" aria-live="polite">
+      <span id="remain-num">5</span>
+      <span id="remain-label">differences<br>left to find</span>
+      <span id="found-dots" aria-hidden="true"></span>
+    </div>
+    <div id="stats">
+      <div class="stat"><label>Score</label><strong id="score">0</strong></div>
+      <div class="stat"><label>Streak</label><strong id="streak">×0</strong></div>
+      <div class="stat"><label>Hints</label><strong id="hints">💡💡💡</strong></div>
+    </div>
+    <div id="buttons">
+      <button id="btn-hint" type="button">💡 Hint <kbd>H</kbd></button>
+      <button id="btn-pause" type="button">⏸ Pause <kbd>P</kbd></button>
+      <button id="btn-restart" type="button">↺ Restart <kbd>R</kbd></button>
+    </div>
+  </header>
+
+  <section id="timer-row">
+    <span id="timer-icon">⏳</span>
+    <div id="timer-track"><div id="timer-fill"></div></div>
+    <strong id="timer-text">1:30</strong>
+    <span id="timer-note">a wrong tap costs 5 seconds</span>
+  </section>
+
+  <section id="panels">
+    <figure class="panel" id="panel-left">
+      <canvas id="canvas-left" width="640" height="480"></canvas>
+      <figcaption>◀ ORIGINAL</figcaption>
+    </figure>
+    <div id="vs" aria-hidden="true">≠</div>
+    <figure class="panel" id="panel-right">
+      <canvas id="canvas-right" width="640" height="480"></canvas>
+      <figcaption>CHANGED ▶</figcaption>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <h2 id="overlay-title">Level clear!</h2>
+        <p id="overlay-body"></p>
+        <button id="overlay-btn" type="button">Next level →</button>
+      </div>
+    </div>
+    <div id="toast" hidden></div>
+  </section>
+
+  <footer id="help">
+    <span>🖱 Click either picture where they differ</span>
+    <span>⌨ <kbd>←↑↓→</kbd> move the twin reticle · <kbd>Enter</kbd> mark</span>
+    <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> jump to a level</span>
+    <span id="last-find"></span>
+  </footer>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
